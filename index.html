@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輝玉祭 2026 | 攻玉社中学校・高等学校</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== OPENING ANIMATION ========== -->
+  <div class="opening-overlay" id="openingOverlay">
+    <div class="opening-img-wrap" id="openingImgWrap">
+      <img src="Toppage.JPG" alt="輝玉祭" class="opening-img" id="openingImg" />
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="logo">輝玉祭 <em>2026</em></a>
+      <button class="nav-toggle" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="globalNav">
+        <ul>
+          <li><a href="#theme">Theme</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="groups.html">Groups</a></li>
+          <li><a href="food.html">Food &amp; Goods</a></li>
+          <li><a href="#access">Access</a></li>
+          <li><a href="#sns">SNS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-kicker">Kōgyokusha Junior &amp; Senior High School</p>
+      <p class="hero-school">攻玉社中学校・高等学校</p>
+      <p class="hero-num">第 56 回</p>
+      <h1 class="hero-title">輝玉祭</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-theme">Bon Voyage!</p>
+      <div class="hero-dates">
+        <div class="date-item">
+          <div class="date-day">9 / 20</div>
+          <div class="date-label">SAT · 2026</div>
+          <div class="date-hours">10:00 – 17:00</div>
+        </div>
+        <div class="date-sep"></div>
+        <div class="date-item">
+          <div class="date-day">9 / 21</div>
+          <div class="date-label">SUN · 2026</div>
+          <div class="date-hours">9:00 – 17:00</div>
+        </div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="cd-item"><span id="cd-days">--</span><small>Days</small></div>
+        <div class="cd-item"><span id="cd-hours">--</span><small>Hours</small></div>
+        <div class="cd-item"><span id="cd-mins">--</span><small>Mins</small></div>
+        <div class="cd-item"><span id="cd-secs">--</span><small>Secs</small></div>
+      </div>
+    </div>
+    <div class="hero-anchor">
+      <a href="#theme" class="scroll-down" aria-label="下へスクロール">
+        <div class="scroll-line"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== THEME ========== -->
+  <section class="section theme-section" id="theme">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+    <div class="deco deco-4"></div>
+    <div class="deco deco-5"></div>
+    <div class="container">
+      <div class="section-eyebrow center"><span>Theme</span></div>
+      <h2 class="section-title script center reveal">
+        <span class="section-title-ja">テーマ紹介</span>
+        Bon Voyage!
+      </h2>
+      <div class="theme-lead reveal-clip">
+        <p>自分たちの力で道を切り開き、未知の海へ進んでいく。受け身ではなく、主体的に挑戦する攻玉社らしさを表現しました。伝統を背負いながらも、新しい波を起こす。それが僕たちの「航海」です。</p>
+      </div>
+      <div class="theme-blocks reveal-group">
+        <div class="theme-block">
+          <div class="theme-block-num">01</div>
+          <div class="theme-block-head script-sm">BON — 爆発</div>
+          <p class="theme-block-text">輝玉祭の熱気が一気に爆発するような盛り上がりへの想い。努力や情熱が当日一斉に解き放たれる瞬間をつくりたい。</p>
+        </div>
+        <div class="theme-block">
+          <div class="theme-block-num">02</div>
+          <div class="theme-block-head script-sm">VOYAGE — 航海</div>
+          <p class="theme-block-text">自分たちの力で道を切り開き、未知の海へ進んでいく。主体的に挑戦する、それが攻玉社らしさです。</p>
+        </div>
+        <div class="theme-block">
+          <div class="theme-block-num">03</div>
+          <div class="theme-block-head script-sm">忘れられない航海へ</div>
+          <p class="theme-block-text">この輝玉祭が、僕たち自身にとっても、ご来場いただく方にとっても、忘れられない一日になることを願っています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWS ========== -->
+  <section class="section news-section" id="news">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>News</span></div>
+      <h2 class="section-title center reveal">
+        <span class="section-title-ja">お知らせ</span>
+        Latest News
+      </h2>
+      <ul class="news-list reveal-group">
+        <li class="news-item">
+          <span class="news-date">2026.08.01</span>
+          <span class="news-tag tag-new">New</span>
+          <a href="#" class="news-link">参加団体一覧を公開しました</a>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.07.15</span>
+          <span class="news-tag">Info</span>
+          <a href="#" class="news-link">タイムスケジュールを更新しました</a>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.07.01</span>
+          <span class="news-tag">Info</span>
+          <a href="#" class="news-link">公式サイトをオープンしました</a>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.06.20</span>
+          <span class="news-tag">Info</span>
+          <a href="#" class="news-link">テーマ「Bon Voyage!」を発表しました</a>
+        </li>
+      </ul>
+      <a href="news.html" class="more-link" style="margin-top:16px;">すべてのお知らせを見る →</a>
+    </div>
+  </section>
+
+  <!-- ========== SCHEDULE ========== -->
+  <section class="section schedule-section" id="schedule">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>Schedule</span></div>
+      <h2 class="section-title center reveal">
+        <span class="section-title-ja">タイムスケジュール</span>
+        Program
+      </h2>
+      <div class="day-tabs reveal">
+        <button class="day-tab active" data-day="1">
+          Day 1 <span>9 / 20 SAT</span>
+        </button>
+        <button class="day-tab" data-day="2">
+          Day 2 <span>9 / 21 SUN</span>
+        </button>
+      </div>
+
+      <div class="day-content active" id="day1">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">10:00</div>
+            <div class="tl-body">
+              <div class="tl-title">開門・受付開始</div>
+              <div class="tl-desc">正門にて入場受付を開始します。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:30</div>
+            <div class="tl-body">
+              <div class="tl-title">開会式</div>
+              <div class="tl-desc">体育館にて開会式を行います。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11:00</div>
+            <div class="tl-body">
+              <div class="tl-title">各展示・模擬店 オープン</div>
+              <div class="tl-desc">全参加団体の展示・販売が開始されます。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">13:00</div>
+            <div class="tl-body">
+              <div class="tl-title">ステージ発表①</div>
+              <div class="tl-desc">体育館ステージにてパフォーマンスが行われます。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-content" id="day2">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9:00</div>
+            <div class="tl-body">
+              <div class="tl-title">開門・受付開始</div>
+              <div class="tl-desc">正門にて入場受付を開始します。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:00</div>
+            <div class="tl-body">
+              <div class="tl-title">各展示・模擬店 オープン</div>
+              <div class="tl-desc">全参加団体の展示・販売が開始されます。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">13:00</div>
+            <div class="tl-body">
+              <div class="tl-title">ステージ発表②</div>
+              <div class="tl-desc">体育館ステージにてパフォーマンスが行われます。</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">15:30</div>
+            <div class="tl-body">
+              <div class="tl-title">閉会式</div>
+              <div class="tl-desc">体育館にて閉会式を行います。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GROUPS ========== -->
+  <section class="section groups-section" id="groups">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+    <div class="deco deco-4"></div>
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>Groups</span></div>
+      <h2 class="section-title center reveal">
+        <span class="section-title-ja">参加団体一覧</span>
+        Participants
+      </h2>
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="class">クラス企画</button>
+        <button class="filter-btn" data-filter="club">部活動</button>
+        <button class="filter-btn" data-filter="other">その他</button>
+      </div>
+      <div class="groups-grid reveal-group">
+        <div class="group-card" data-category="class">
+          <div class="group-cat">Class</div>
+          <div class="group-name">高校3年A組</div>
+          <div class="group-desc">お化け屋敷「深海の恐怖」</div>
+        </div>
+        <div class="group-card" data-category="class">
+          <div class="group-cat">Class</div>
+          <div class="group-name">高校3年B組</div>
+          <div class="group-desc">謎解き脱出ゲーム</div>
+        </div>
+        <div class="group-card" data-category="club">
+          <div class="group-cat">Club</div>
+          <div class="group-name">吹奏楽部</div>
+          <div class="group-desc">ステージコンサート</div>
+        </div>
+        <div class="group-card" data-category="club">
+          <div class="group-cat">Club</div>
+          <div class="group-name">美術部</div>
+          <div class="group-desc">作品展示「航海の記憶」</div>
+        </div>
+      </div>
+      <a href="groups.html" class="more-link" style="margin-top:16px;">すべての団体を見る →</a>
+    </div>
+  </section>
+
+  <!-- ========== FOOD & GOODS ========== -->
+  <section class="section food-section" id="food">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="deco deco-3"></div>
+    <div class="deco deco-4"></div>
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>Food &amp; Goods</span></div>
+      <h2 class="section-title center reveal">
+        <span class="section-title-ja">食品・グッズ</span>
+        Food &amp; Goods
+      </h2>
+      <div class="fg-tabs reveal">
+        <button class="fg-tab active" data-fg="food">Food</button>
+        <button class="fg-tab" data-fg="goods">Goods</button>
+      </div>
+
+      <div class="fg-content active" id="fg-food">
+        <div class="fg-grid reveal-group">
+          <div class="fg-card">
+            <div class="fg-icon">🍕</div>
+            <div class="fg-name">ピザ</div>
+            <div class="fg-by">3年C組</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">🍗</div>
+            <div class="fg-name">からあげ</div>
+            <div class="fg-by">2年A組</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">🧁</div>
+            <div class="fg-name">カップケーキ</div>
+            <div class="fg-by">家庭科部</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">🥤</div>
+            <div class="fg-name">タピオカドリンク</div>
+            <div class="fg-by">2年B組</div>
+          </div>
+        </div>
+        <a href="food.html" class="more-link" style="margin-top:16px;">もっと見る →</a>
+      </div>
+
+      <div class="fg-content" id="fg-goods">
+        <div class="fg-grid">
+          <div class="fg-card">
+            <div class="fg-icon">👕</div>
+            <div class="fg-name">輝玉祭Tシャツ</div>
+            <div class="fg-by">実行委員会</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">🧢</div>
+            <div class="fg-name">キャップ</div>
+            <div class="fg-by">実行委員会</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">📌</div>
+            <div class="fg-name">缶バッジセット</div>
+            <div class="fg-by">美術部</div>
+          </div>
+          <div class="fg-card">
+            <div class="fg-icon">📖</div>
+            <div class="fg-name">パンフレット</div>
+            <div class="fg-by">実行委員会</div>
+          </div>
+        </div>
+        <a href="food.html" class="more-link" style="margin-top:16px;">もっと見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ACCESS ========== -->
+  <section class="section access-section" id="access">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>Access</span></div>
+      <h2 class="section-title center reveal">
+        <span class="section-title-ja">アクセス</span>
+        Access
+      </h2>
+      <div class="access-body">
+
+        <div class="access-info reveal-left">
+          <div class="access-address">
+            <h3>所在地</h3>
+            <p>攻玉社中学校・高等学校<br />〒141-0031<br />東京都品川区西五反田5-14-2</p>
+          </div>
+          <div class="access-train">
+            <h3>電車でのアクセス</h3>
+            <ul class="train-list">
+              <li>
+                <span class="line line-meguro">東急目黒線</span>
+                不動前駅 徒歩 約2分
+                <span class="train-note">※急行は停車しません</span>
+              </li>
+              <li>
+                <span class="line line-yamanote">JR山手線</span>
+                目黒駅 徒歩 約13分
+              </li>
+              <li>
+                <span class="line line-yamanote">JR山手線</span>
+                五反田駅 徒歩 約12分
+              </li>
+              <li>
+                <span class="line line-toei">都営浅草線</span>
+                五反田駅 徒歩 約12分
+              </li>
+            </ul>
+          </div>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=攻玉社中学校・高等学校"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="more-link"
+            style="margin-top:24px;"
+          >Google Mapで経路を見る →</a>
+        </div>
+        <div class="access-map reveal-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.6!2d139.7172!3d35.6262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188535271b7ba7%3A0x1eb1ef870de9fdfe!2z5pWy546J56aP5Lit5a6255aR5qCh!5e0!3m2!1sja!2sjp!4v1234567890"
+            width="100%"
+            height="380"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="攻玉社中学校・高等学校 地図"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SNS ========== -->
+  <section class="section sns-section" id="sns">
+    <div class="container">
+      <div class="section-eyebrow center reveal"><span>SNS</span></div>
+      <h2 class="section-title center reveal">Follow Us</h2>
+      <p class="sns-lead reveal">最新情報は公式 Instagram をチェック</p>
+      <div class="reveal">
+        <a
+          href="https://www.instagram.com/kigyokusai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram-btn"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @kigyokusai
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">攻玉社中学校・高等学校<br />第56回 輝玉祭 実行委員会</p>
+      <p class="footer-date">September 20–21, 2026</p>
+      <p class="footer-copy">&copy; 2026 輝玉祭実行委員会. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+  /* ── 動的レンダリング ── */
+  (function renderDynamic() {
+
+    const PREPARING = `<div class="preparing">ただいま準備中です、お楽しみに</div>`;
+    const MAX = 4; // トップページは最大4件表示
+
+    /* News — 最大4件 + 「もっと見る」リンク */
+    const newsEl = document.querySelector('.news-list');
+    if (newsEl && KS.hasKey('news')) {
+      const news = KS.get('news');
+      if (!news.length) {
+        newsEl.innerHTML = `<li>${PREPARING}</li>`;
+      } else {
+        const shown = news.slice(0, MAX);
+        const more  = news.length > MAX;
+        newsEl.innerHTML = shown.map(n => `
+          <li class="news-item">
+            <span class="news-date">${n.date}</span>
+            <span class="news-tag${n.tag === 'NEW' ? ' tag-new' : ''}">${n.tag}</span>
+            <a href="${n.url || '#'}" class="news-link">${n.text}</a>
+          </li>`).join('')
+          + (more ? `<li class="news-item"><a href="news.html" class="news-link" style="color:var(--gold-dark);">すべてのお知らせを見る →</a></li>` : '');
+      }
+    }
+
+    /* Schedule */
+    function renderTimeline(arr, elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = arr.length
+        ? `<div class="timeline">${arr.map(s => `
+            <div class="tl-item">
+              <div class="tl-time">${s.time}</div>
+              <div class="tl-body">
+                <div class="tl-title">${s.title}</div>
+                ${s.desc ? `<div class="tl-desc">${s.desc}</div>` : ''}
+              </div>
+            </div>`).join('')}</div>`
+        : PREPARING;
+    }
+    if (KS.hasKey('schedule')) {
+      const sched = KS.get('schedule');
+      renderTimeline(sched.day1, 'day1');
+      renderTimeline(sched.day2, 'day2');
+    }
+
+    /* Groups — 最大4件 + 「もっと見る」 */
+    const groupsEl = document.querySelector('.groups-grid');
+    const moreGroupLink = groupsEl ? groupsEl.parentElement.querySelector('a.more-link') : null;
+    if (groupsEl && KS.hasKey('groups')) {
+      const groups = KS.get('groups');
+      if (!groups.length) {
+        groupsEl.innerHTML = PREPARING;
+        if (moreGroupLink) moreGroupLink.style.display = 'none';
+      } else {
+        const shown = groups.slice(0, MAX);
+        groupsEl.innerHTML = shown.map(g => `
+          <div class="group-card" data-category="${g.category}">
+            ${g.photo ? `<img src="${g.photo}" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />` : ''}
+            <div class="group-cat">${g.catLabel || g.category}</div>
+            <div class="group-name">${g.name}</div>
+            <div class="group-desc">${g.desc}</div>
+          </div>`).join('');
+      }
+    }
+
+    /* Food & Goods — 最大4件 + 「もっと見る」 */
+    function renderFG(arr, elId, hasAdminKey) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!hasAdminKey) return; // adminが未設定 → ハードコードのサンプルをそのまま表示
+      const moreLink = el.querySelector('a.more-link');
+      if (!arr.length) {
+        el.innerHTML = PREPARING;
+        return;
+      }
+      const shown = arr.slice(0, MAX);
+      const inner = document.createElement('div');
+      inner.className = 'fg-grid';
+      inner.innerHTML = shown.map(f => `
+        <div class="fg-card">
+          ${f.photo
+            ? `<img src="${f.photo}" style="width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />`
+            : `<div class="fg-icon">${f.icon || '📦'}</div>`}
+          <div class="fg-name">${f.name}</div>
+          <div class="fg-by">${f.by}</div>
+        </div>`).join('');
+      el.querySelector('.fg-grid') ? el.querySelector('.fg-grid').replaceWith(inner) : el.insertBefore(inner, moreLink);
+    }
+    const hasFood = KS.hasKey('food');
+    const food = KS.get('food');
+    renderFG(food.food,  'fg-food',  hasFood);
+    renderFG(food.goods, 'fg-goods', hasFood);
+
+  })();
+  </script>
+</body>
+</html>

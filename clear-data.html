@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>データリセット</title>
+<style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f4f4f2;margin:0;}
+.box{background:#fff;padding:40px;border-radius:16px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.1);}
+h2{margin-bottom:12px;color:#3A5080;}p{color:#9A9A94;margin-bottom:24px;font-size:.9rem;}
+button{padding:12px 32px;background:#FF7A3C;color:#fff;border:none;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;}
+button:hover{background:#e5662a;}</style>
+</head>
+<body>
+<div class="box">
+  <h2>⚠️ データリセット</h2>
+  <p>LocalStorage の全データを削除します。<br>admin から再登録が必要になります。</p>
+  <button onclick="reset()">リセット実行</button>
+</div>
+<script>
+function reset(){
+  ['ks_news','ks_schedule','ks_groups','ks_food'].forEach(k=>localStorage.removeItem(k));
+  alert('リセット完了！ページを閉じてください。');
+}
+</script>
+</body>
+</html>

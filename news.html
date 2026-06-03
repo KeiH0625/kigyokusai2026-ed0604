@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News | 輝玉祭 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">輝玉祭 <em>2026</em></a>
+      <button class="nav-toggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav class="global-nav" id="globalNav">
+        <ul>
+          <li><a href="index.html#theme">Theme</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="groups.html">Groups</a></li>
+          <li><a href="food.html">Food &amp; Goods</a></li>
+          <li><a href="index.html#access">Access</a></li>
+          <li><a href="index.html#sns">SNS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="deco" style="width:200px;height:200px;background:var(--orange-light);opacity:.3;top:-60px;right:-50px;border-radius:60% 40% 70% 30%/50% 60% 40% 70%;animation:floatA 7s ease-in-out infinite;"></div>
+    <div class="deco" style="width:110px;height:110px;background:var(--pastel-pink);opacity:.35;bottom:-30px;left:8%;border-radius:50%;animation:floatC 9s ease-in-out infinite;"></div>
+    <p class="page-hero-eyebrow">News</p>
+    <h1 class="page-hero-title">Latest News</h1>
+    <p class="page-hero-sub">お知らせ一覧</p>
+  </div>
+
+  <section class="section news-section">
+    <div class="deco deco-1"></div><div class="deco deco-2"></div><div class="deco deco-3"></div>
+    <div class="container">
+      <ul class="news-list" id="newsList"></ul>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">攻玉社中学校・高等学校<br />第56回 輝玉祭 実行委員会</p>
+      <p class="footer-date">September 20–21, 2026</p>
+      <p class="footer-copy">&copy; 2026 輝玉祭実行委員会. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    var DEFAULT_NEWS = [
+      { date: '2026.08.01', tag: 'NEW',  url: '#', text: '参加団体一覧を公開しました' },
+      { date: '2026.07.15', tag: 'Info', url: '#', text: 'タイムスケジュールを更新しました' },
+      { date: '2026.07.01', tag: 'Info', url: '#', text: '公式サイトをオープンしました' },
+      { date: '2026.06.20', tag: 'Info', url: '#', text: 'テーマ「Bon Voyage!」を発表しました' },
+    ];
+
+    var _hasKey = localStorage.getItem('ks_news') !== null;
+    var _newsData = _hasKey ? KS.get('news') : DEFAULT_NEWS;
+
+    var _newsEl = document.getElementById('newsList');
+    if (_newsEl) {
+      if (_newsData.length === 0) {
+        _newsEl.innerHTML = '<li><div class="preparing">ただいま準備中です、お楽しみに</div></li>';
+      } else {
+        var _html = '';
+        for (var i = 0; i < _newsData.length; i++) {
+          var n = _newsData[i];
+          var tagClass = n.tag === 'NEW' ? ' tag-new' : '';
+          _html += '<li class="news-item">';
+          _html += '<span class="news-date">' + n.date + '</span>';
+          _html += '<span class="news-tag' + tagClass + '">' + n.tag + '</span>';
+          _html += '<a href="' + (n.url || '#') + '" class="news-link">' + n.text + '</a>';
+          _html += '</li>';
+        }
+        _newsEl.innerHTML = _html;
+      }
+    }
+  </script>
+</body>
+</html>

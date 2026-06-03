@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News 編集 | 輝玉祭管理画面</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="adm-header">
+  <a href="admin.html" class="adm-back">← ダッシュボード</a>
+  <h1>📰 News 編集</h1>
+  <a href="index.html#news" target="_blank" class="adm-preview">サイトを確認 →</a>
+</div>
+
+<div class="adm-main">
+
+  <!-- 追加フォーム -->
+  <div class="adm-card">
+    <h2>新しいお知らせを追加</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>日付 <span class="req">*</span></label>
+        <input type="text" id="nDate" placeholder="例: 2026.09.01" />
+      </div>
+      <div class="form-group">
+        <label>タグ</label>
+        <select id="nTag">
+          <option value="NEW">NEW</option>
+          <option value="INFO" selected>INFO</option>
+          <option value="重要">重要</option>
+        </select>
+      </div>
+      <div class="form-group span2">
+        <label>本文 <span class="req">*</span></label>
+        <input type="text" id="nText" placeholder="お知らせの内容" />
+      </div>
+      <div class="form-group span2">
+        <label>リンク URL（任意）</label>
+        <input type="text" id="nUrl" placeholder="https://..." />
+      </div>
+    </div>
+    <button class="btn-add" onclick="addNews()">＋ 追加する</button>
+  </div>
+
+  <!-- 一覧 -->
+  <div class="adm-card">
+    <h2>登録中のお知らせ</h2>
+    <div id="newsList"></div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+  let items = KS.get('news');
+
+  function render() {
+    const el = document.getElementById('newsList');
+    if (!items.length) { el.innerHTML = '<p class="empty">まだ登録がありません</p>'; return; }
+    el.innerHTML = items.map((n, i) => `
+      <div class="list-row">
+        <div class="list-info">
+          <span class="tag tag-${n.tag === 'NEW' ? 'new' : 'info'}">${n.tag}</span>
+          <span class="list-date">${n.date}</span>
+          <span class="list-text">${n.text}</span>
+        </div>
+        <div class="list-actions">
+          <button class="btn-up"   onclick="move(${i},-1)">↑</button>
+          <button class="btn-down" onclick="move(${i}, 1)">↓</button>
+          <button class="btn-del"  onclick="del(${i})">削除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addNews() {
+    const date = document.getElementById('nDate').value.trim();
+    const text = document.getElementById('nText').value.trim();
+    if (!date || !text) { alert('日付と本文は必須です'); return; }
+    items.unshift({
+      id: Date.now(),
+      date,
+      tag:  document.getElementById('nTag').value,
+      text,
+      url:  document.getElementById('nUrl').value.trim() || '#',
+    });
+    save();
+    document.getElementById('nDate').value = '';
+    document.getElementById('nText').value = '';
+    document.getElementById('nUrl').value  = '';
+  }
+
+  function del(i) {
+    if (!confirm('削除しますか？')) return;
+    items.splice(i, 1);
+    save();
+  }
+
+  function move(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    save();
+  }
+
+  function save() { KS.set('news', items); render(); }
+
+  render();
+</script>
+</body>
+</html>

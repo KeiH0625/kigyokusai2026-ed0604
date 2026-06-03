@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>参加団体編集 | 輝玉祭管理画面</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="adm-header">
+  <a href="admin.html" class="adm-back">← ダッシュボード</a>
+  <h1>🏫 参加団体編集</h1>
+  <a href="index.html#groups" target="_blank" class="adm-preview">サイトを確認 →</a>
+</div>
+
+<div class="adm-main">
+  <div class="adm-card">
+    <h2>新しい団体を追加</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>カテゴリ <span class="req">*</span></label>
+        <select id="gCat">
+          <option value="class">クラス企画</option>
+          <option value="club">部活動</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>団体名 <span class="req">*</span></label>
+        <input type="text" id="gName" placeholder="例: 高校2年C組" />
+      </div>
+      <div class="form-group span2">
+        <label>内容・説明 <span class="req">*</span></label>
+        <input type="text" id="gDesc" placeholder="例: カフェ「船上の午後」" />
+      </div>
+      <div class="form-group span2">
+        <label>写真（任意）</label>
+        <input type="file" id="gPhoto" accept="image/*" class="file-input" />
+        <div class="photo-preview" id="gPhotoPreview"></div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addGroup()">＋ 追加する</button>
+  </div>
+
+  <div class="adm-card">
+    <h2>登録中の団体</h2>
+    <div id="groupList"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  const catMap = { class: 'クラス企画', club: '部活動', other: 'その他' };
+  let items = KS.get('groups');
+  let pendingPhoto = '';
+
+  document.getElementById('gPhoto').addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      pendingPhoto = e.target.result;
+      document.getElementById('gPhotoPreview').innerHTML =
+        `<img src="${pendingPhoto}" style="max-height:120px;border-radius:8px;margin-top:8px;" />`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function render() {
+    const el = document.getElementById('groupList');
+    if (!items.length) { el.innerHTML = '<p class="empty">まだ登録がありません</p>'; return; }
+    el.innerHTML = items.map((g, i) => `
+      <div class="list-row">
+        ${g.photo ? `<img src="${g.photo}" class="thumb" />` : '<div class="thumb-empty">📷</div>'}
+        <div class="list-info">
+          <span class="cat-badge">${catMap[g.category] || g.category}</span>
+          <span class="list-text">${g.name}</span>
+          <span class="list-sub">${g.desc}</span>
+        </div>
+        <div class="list-actions">
+          <label class="btn-photo-upload">
+            写真変更
+            <input type="file" accept="image/*" style="display:none" onchange="changePhoto(${i},this)" />
+          </label>
+          <button class="btn-up"   onclick="move(${i},-1)">↑</button>
+          <button class="btn-down" onclick="move(${i}, 1)">↓</button>
+          <button class="btn-del"  onclick="del(${i})">削除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addGroup() {
+    const name = document.getElementById('gName').value.trim();
+    const desc = document.getElementById('gDesc').value.trim();
+    if (!name || !desc) { alert('団体名と説明は必須です'); return; }
+    const cat = document.getElementById('gCat').value;
+    items.push({ id: Date.now(), category: cat, catLabel: catMap[cat], name, desc, photo: pendingPhoto });
+    pendingPhoto = '';
+    document.getElementById('gPhoto').value = '';
+    document.getElementById('gPhotoPreview').innerHTML = '';
+    document.getElementById('gName').value = '';
+    document.getElementById('gDesc').value = '';
+    save();
+  }
+
+  function changePhoto(i, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { items[i].photo = e.target.result; save(); };
+    reader.readAsDataURL(file);
+  }
+
+  function del(i) { if (!confirm('削除しますか？')) return; items.splice(i, 1); save(); }
+  function move(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]]; save();
+  }
+  function save() { KS.set('groups', items); render(); }
+
+  render();
+</script>
+</body>
+</html>

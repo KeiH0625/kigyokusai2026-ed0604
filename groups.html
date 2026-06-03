@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>参加団体 | 輝玉祭 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">輝玉祭 <em>2026</em></a>
+      <button class="nav-toggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav class="global-nav" id="globalNav">
+        <ul>
+          <li><a href="index.html#theme">Theme</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="groups.html">Groups</a></li>
+          <li><a href="food.html">Food &amp; Goods</a></li>
+          <li><a href="index.html#access">Access</a></li>
+          <li><a href="index.html#sns">SNS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="deco" style="width:220px;height:220px;background:var(--pastel-pink);opacity:.3;top:-70px;right:-55px;border-radius:60% 40% 70% 30%/50% 60% 40% 70%;animation:floatA 7s ease-in-out infinite;"></div>
+    <div class="deco" style="width:130px;height:130px;background:var(--lavender);opacity:.35;bottom:-40px;left:6%;border-radius:50%;animation:floatC 9s ease-in-out infinite;"></div>
+    <p class="page-hero-eyebrow">Groups</p>
+    <h1 class="page-hero-title">Participants</h1>
+    <p class="page-hero-sub">参加団体一覧</p>
+  </div>
+
+  <section class="section groups-section" style="background:var(--white);">
+    <div class="deco deco-1"></div><div class="deco deco-2"></div>
+    <div class="deco deco-3"></div><div class="deco deco-4"></div>
+    <div class="container">
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="class">クラス企画</button>
+        <button class="filter-btn" data-filter="club">部活動</button>
+        <button class="filter-btn" data-filter="other">その他</button>
+      </div>
+      <div class="groups-grid reveal-group" id="groupsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">攻玉社中学校・高等学校<br />第56回 輝玉祭 実行委員会</p>
+      <p class="footer-date">September 20–21, 2026</p>
+      <p class="footer-copy">&copy; 2026 輝玉祭実行委員会. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    var DEFAULT_GROUPS = [
+      { category: 'class', catLabel: 'Class', name: '高校3年A組', desc: 'お化け屋敷「深海の恐怖」', photo: '' },
+      { category: 'class', catLabel: 'Class', name: '高校3年B組', desc: '謎解き脱出ゲーム', photo: '' },
+      { category: 'club',  catLabel: 'Club',  name: '吹奏楽部',   desc: 'ステージコンサート', photo: '' },
+      { category: 'club',  catLabel: 'Club',  name: '美術部',     desc: '作品展示「航海の記憶」', photo: '' },
+    ];
+
+    var _hasKey = localStorage.getItem('ks_groups') !== null;
+    var _groupsData = _hasKey ? KS.get('groups') : DEFAULT_GROUPS;
+    var _grid = document.getElementById('groupsGrid');
+
+    function renderGroups(filter) {
+      if (!_grid) return;
+      var list = filter === 'all' ? _groupsData : _groupsData.filter(function(g) { return g.category === filter; });
+      if (list.length === 0) {
+        _grid.innerHTML = '<div class="preparing">ただいま準備中です、お楽しみに</div>';
+        return;
+      }
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var g = list[i];
+        html += '<div class="group-card" data-category="' + g.category + '">';
+        if (g.photo) html += '<img src="' + g.photo + '" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />';
+        html += '<div class="group-cat">' + (g.catLabel || g.category) + '</div>';
+        html += '<div class="group-name">' + g.name + '</div>';
+        html += '<div class="group-desc">' + g.desc + '</div>';
+        html += '</div>';
+      }
+      _grid.innerHTML = html;
+    }
+
+    renderGroups('all');
+
+    var _filterBtns = document.querySelectorAll('.filter-btn');
+    for (var i = 0; i < _filterBtns.length; i++) {
+      _filterBtns[i].addEventListener('click', function() {
+        for (var j = 0; j < _filterBtns.length; j++) _filterBtns[j].classList.remove('active');
+        this.classList.add('active');
+        renderGroups(this.dataset.filter);
+      });
+    }
+  </script>
+</body>
+</html>

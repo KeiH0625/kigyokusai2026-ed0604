@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>食品・グッズ | 輝玉祭 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">輝玉祭 <em>2026</em></a>
+      <button class="nav-toggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav class="global-nav" id="globalNav">
+        <ul>
+          <li><a href="index.html#theme">Theme</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="groups.html">Groups</a></li>
+          <li><a href="food.html">Food &amp; Goods</a></li>
+          <li><a href="index.html#access">Access</a></li>
+          <li><a href="index.html#sns">SNS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="deco deco-1" style="width:220px;height:220px;background:var(--orange-light);opacity:.32;top:-70px;right:-55px;border-radius:60% 40% 70% 30%/50% 60% 40% 70%;animation:floatA 7s ease-in-out infinite;"></div>
+    <div class="deco deco-2" style="width:130px;height:130px;background:var(--pastel-rose);opacity:.35;bottom:-40px;left:6%;border-radius:50%;animation:floatB 9s ease-in-out infinite;"></div>
+    <p class="page-hero-eyebrow">Food &amp; Goods</p>
+    <h1 class="page-hero-title">Food &amp; Goods</h1>
+    <p class="page-hero-sub">食品・グッズ一覧</p>
+  </div>
+
+  <section class="section food-section" style="background:var(--off-white);">
+    <div class="deco deco-1"></div><div class="deco deco-2"></div>
+    <div class="deco deco-3"></div><div class="deco deco-4"></div>
+    <div class="container">
+      <div class="fg-tabs reveal">
+        <button class="fg-tab active" data-fg="food">Food</button>
+        <button class="fg-tab" data-fg="goods">Goods</button>
+      </div>
+      <div class="fg-content active" id="fg-food"></div>
+      <div class="fg-content" id="fg-goods"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">攻玉社中学校・高等学校<br />第56回 輝玉祭 実行委員会</p>
+      <p class="footer-date">September 20–21, 2026</p>
+      <p class="footer-copy">&copy; 2026 輝玉祭実行委員会. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    var DEFAULT_FOOD = {
+      food: [
+        { icon: '🍕', name: 'ピザ',         by: '3年C組' },
+        { icon: '🍗', name: 'からあげ',      by: '2年A組' },
+        { icon: '🧁', name: 'カップケーキ',  by: '家庭科部' },
+        { icon: '🥤', name: 'タピオカドリンク', by: '2年B組' },
+      ],
+      goods: [
+        { icon: '👕', name: '輝玉祭Tシャツ', by: '実行委員会' },
+        { icon: '🧢', name: 'キャップ',      by: '実行委員会' },
+        { icon: '📌', name: '缶バッジセット', by: '美術部' },
+        { icon: '📖', name: 'パンフレット',   by: '実行委員会' },
+      ],
+    };
+
+    var _hasKey = localStorage.getItem('ks_food') !== null;
+    var _foodData = _hasKey ? KS.get('food') : DEFAULT_FOOD;
+
+    function renderFGCards(arr, elId) {
+      var el = document.getElementById(elId);
+      if (!el) return;
+      if (!arr || arr.length === 0) {
+        el.innerHTML = '<div class="preparing">ただいま準備中です、お楽しみに</div>';
+        return;
+      }
+      var html = '<div class="fg-grid">';
+      for (var i = 0; i < arr.length; i++) {
+        var f = arr[i];
+        html += '<div class="fg-card">';
+        if (f.photo) {
+          html += '<img src="' + f.photo + '" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:10px;" />';
+        } else {
+          html += '<div class="fg-icon">' + (f.icon || '📦') + '</div>';
+        }
+        html += '<div class="fg-name">' + f.name + '</div>';
+        html += '<div class="fg-by">' + f.by + '</div>';
+        html += '</div>';
+      }
+      html += '</div>';
+      el.innerHTML = html;
+    }
+
+    renderFGCards(_foodData.food,  'fg-food');
+    renderFGCards(_foodData.goods, 'fg-goods');
+  </script>
+</body>
+</html>

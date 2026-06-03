@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プログラム編集 | 輝玉祭管理画面</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="adm-header">
+  <a href="admin.html" class="adm-back">← ダッシュボード</a>
+  <h1>📅 プログラム編集</h1>
+  <a href="index.html#schedule" target="_blank" class="adm-preview">サイトを確認 →</a>
+</div>
+
+<div class="adm-main">
+  <div class="day-tabs-adm">
+    <button class="day-btn active" onclick="switchDay(1,this)">Day 1（9/20）</button>
+    <button class="day-btn"       onclick="switchDay(2,this)">Day 2（9/21）</button>
+  </div>
+
+  <!-- 追加フォーム -->
+  <div class="adm-card">
+    <h2 id="dayLabel">Day 1 に追加</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>時刻 <span class="req">*</span></label>
+        <input type="text" id="sTime" placeholder="例: 10:00" />
+      </div>
+      <div class="form-group">
+        <label>タイトル <span class="req">*</span></label>
+        <input type="text" id="sTitle" placeholder="例: ステージ発表③" />
+      </div>
+      <div class="form-group span2">
+        <label>説明</label>
+        <input type="text" id="sDesc" placeholder="補足説明（任意）" />
+      </div>
+    </div>
+    <button class="btn-add" onclick="addItem()">＋ 追加する</button>
+  </div>
+
+  <!-- 一覧 -->
+  <div class="adm-card">
+    <h2>登録中のプログラム</h2>
+    <div id="schedList"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  let data = KS.get('schedule');
+  let currentDay = 1;
+
+  function switchDay(d, btn) {
+    currentDay = d;
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('dayLabel').textContent = `Day ${d} に追加`;
+    render();
+  }
+
+  function items() { return currentDay === 1 ? data.day1 : data.day2; }
+
+  function render() {
+    const arr = items();
+    const el = document.getElementById('schedList');
+    if (!arr.length) { el.innerHTML = '<p class="empty">まだ登録がありません</p>'; return; }
+    el.innerHTML = arr.map((s, i) => `
+      <div class="list-row">
+        <div class="list-info">
+          <span class="sched-time">${s.time}</span>
+          <span class="list-text">${s.title}</span>
+          ${s.desc ? `<span class="list-sub">${s.desc}</span>` : ''}
+        </div>
+        <div class="list-actions">
+          <button class="btn-up"   onclick="move(${i},-1)">↑</button>
+          <button class="btn-down" onclick="move(${i}, 1)">↓</button>
+          <button class="btn-del"  onclick="del(${i})">削除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addItem() {
+    const time  = document.getElementById('sTime').value.trim();
+    const title = document.getElementById('sTitle').value.trim();
+    if (!time || !title) { alert('時刻とタイトルは必須です'); return; }
+    items().push({ time, title, desc: document.getElementById('sDesc').value.trim() });
+    save();
+    document.getElementById('sTime').value  = '';
+    document.getElementById('sTitle').value = '';
+    document.getElementById('sDesc').value  = '';
+  }
+
+  function del(i) {
+    if (!confirm('削除しますか？')) return;
+    items().splice(i, 1);
+    save();
+  }
+
+  function move(i, dir) {
+    const arr = items();
+    const j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    save();
+  }
+
+  function save() { KS.set('schedule', data); render(); }
+
+  render();
+</script>
+</body>
+</html>

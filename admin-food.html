@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>食品・グッズ編集 | 輝玉祭管理画面</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="adm-header">
+  <a href="admin.html" class="adm-back">← ダッシュボード</a>
+  <h1>🍕 食品・グッズ編集</h1>
+  <a href="index.html#food" target="_blank" class="adm-preview">サイトを確認 →</a>
+</div>
+
+<div class="adm-main">
+  <div class="day-tabs-adm">
+    <button class="day-btn active" onclick="switchTab('food',this)">食品</button>
+    <button class="day-btn"       onclick="switchTab('goods',this)">グッズ</button>
+  </div>
+
+  <div class="adm-card">
+    <h2 id="tabLabel">食品 を追加</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>絵文字アイコン</label>
+        <input type="text" id="fIcon" placeholder="🍕" maxlength="2" style="font-size:1.5rem;width:80px;" />
+      </div>
+      <div class="form-group">
+        <label>名前 <span class="req">*</span></label>
+        <input type="text" id="fName" placeholder="例: たこ焼き" />
+      </div>
+      <div class="form-group">
+        <label>出店団体 <span class="req">*</span></label>
+        <input type="text" id="fBy" placeholder="例: 2年D組" />
+      </div>
+      <div class="form-group span2">
+        <label>写真（任意）</label>
+        <input type="file" id="fPhoto" accept="image/*" class="file-input" />
+        <div class="photo-preview" id="fPhotoPreview"></div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addItem()">＋ 追加する</button>
+  </div>
+
+  <div class="adm-card">
+    <h2>登録中のアイテム</h2>
+    <div id="foodList"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  let data = KS.get('food');
+  let currentTab = 'food';
+  let pendingPhoto = '';
+
+  document.getElementById('fPhoto').addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      pendingPhoto = e.target.result;
+      document.getElementById('fPhotoPreview').innerHTML =
+        `<img src="${pendingPhoto}" style="max-height:120px;border-radius:8px;margin-top:8px;" />`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tabLabel').textContent = (tab === 'food' ? '食品' : 'グッズ') + ' を追加';
+    render();
+  }
+
+  function items() { return data[currentTab]; }
+
+  function render() {
+    const arr = items();
+    const el = document.getElementById('foodList');
+    if (!arr.length) { el.innerHTML = '<p class="empty">まだ登録がありません</p>'; return; }
+    el.innerHTML = arr.map((f, i) => `
+      <div class="list-row">
+        ${f.photo
+          ? `<img src="${f.photo}" class="thumb" />`
+          : `<div class="thumb-empty">${f.icon || '📦'}</div>`}
+        <div class="list-info">
+          <span class="list-text">${f.name}</span>
+          <span class="list-sub">${f.by}</span>
+        </div>
+        <div class="list-actions">
+          <label class="btn-photo-upload">
+            写真変更
+            <input type="file" accept="image/*" style="display:none" onchange="changePhoto(${i},this)" />
+          </label>
+          <button class="btn-up"   onclick="move(${i},-1)">↑</button>
+          <button class="btn-down" onclick="move(${i}, 1)">↓</button>
+          <button class="btn-del"  onclick="del(${i})">削除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addItem() {
+    const name = document.getElementById('fName').value.trim();
+    const by   = document.getElementById('fBy').value.trim();
+    if (!name || !by) { alert('名前と出店団体は必須です'); return; }
+    items().push({
+      id: Date.now(),
+      icon: document.getElementById('fIcon').value.trim() || '📦',
+      name, by, photo: pendingPhoto,
+    });
+    pendingPhoto = '';
+    ['fIcon','fName','fBy'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('fPhoto').value = '';
+    document.getElementById('fPhotoPreview').innerHTML = '';
+    save();
+  }
+
+  function changePhoto(i, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { items()[i].photo = e.target.result; save(); };
+    reader.readAsDataURL(file);
+  }
+
+  function del(i) { if (!confirm('削除しますか？')) return; items().splice(i, 1); save(); }
+  function move(i, dir) {
+    const arr = items();
+    const j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]]; save();
+  }
+  function save() { KS.set('food', data); render(); }
+
+  render();
+</script>
+</body>
+</html>
